@@ -44,7 +44,7 @@ public class AlunoController {
         return ResponseEntity.ok(alunos);
     }
 
-    @PutMapping("/{id}")
+    @PatchMapping("/{id}")
     public ResponseEntity<?> editarAluno(@PathVariable Long id, @RequestBody AlunoDTO dto){
         return ResponseEntity.ok(service.editarAluno(id, dto));
     }

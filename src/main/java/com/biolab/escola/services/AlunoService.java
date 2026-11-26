@@ -46,9 +46,17 @@ public class AlunoService {
 
     public String editarAluno(long id, AlunoDTO dto){
         Aluno editarAluno = alunoRepository.findById(id).orElseThrow();
-        editarAluno.setNome(dto.getNome());
-        editarAluno.setEmail(dto.getEmail());
-        editarAluno.setRa(dto.getRa());
+
+        if (dto.getNome() != null) {
+            editarAluno.setNome(dto.getNome());
+        }
+        if (dto.getEmail() != null) {
+            editarAluno.setEmail(dto.getEmail());
+        }
+        if (dto.getRa() != null) {
+            editarAluno.setRa(dto.getRa());
+        }
+
         alunoRepository.save(editarAluno);
         return "Informações alteradas com sucesso";
     }
