@@ -31,12 +31,7 @@ public class AlunoService {
 
     public AlunoDTO buscarPorId(long id){
         Aluno aluno = alunoRepository.findById(id).orElseThrow();
-        AlunoDTO dto = new AlunoDTO();
-        dto.setNome(dto.getNome());
-        dto.setEmail(dto.getEmail());
-        dto.setRa(dto.getRa());
-        dto.setId(dto.getId());
-        return dto;
+        return new AlunoDTO(aluno.getId(), aluno.getNome(), aluno.getEmail(), aluno.getRa());
     }
 
     public String delAluno (long id){
